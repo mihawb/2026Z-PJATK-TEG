@@ -1,0 +1,182 @@
+[
+ {
+  "id": 1,
+  "title": "Solaris",
+  "author": "Stanisław Lem",
+  "year": 1961,
+  "genre": "science fiction",
+  "status": "przeczytana",
+  "rating": 5
+ },
+ {
+  "id": 2,
+  "title": "Cyberiada",
+  "author": "Stanisław Lem",
+  "year": 1965,
+  "genre": "science fiction",
+  "status": "do przeczytania",
+  "rating": null
+ },
+ {
+  "id": 3,
+  "title": "Niezwyciężony",
+  "author": "Stanisław Lem",
+  "year": 1964,
+  "genre": "science fiction",
+  "status": "do przeczytania",
+  "rating": null
+ },
+ {
+  "id": 4,
+  "title": "Lód",
+  "author": "Jacek Dukaj",
+  "year": 2007,
+  "genre": "science fiction",
+  "status": "do przeczytania",
+  "rating": null
+ },
+ {
+  "id": 5,
+  "title": "Inne pieśni",
+  "author": "Jacek Dukaj",
+  "year": 2003,
+  "genre": "science fiction",
+  "status": "przeczytana",
+  "rating": 4
+ },
+ {
+  "id": 6,
+  "title": "Lalka",
+  "author": "Bolesław Prus",
+  "year": 1890,
+  "genre": "powieść",
+  "status": "przeczytana",
+  "rating": 4
+ },
+ {
+  "id": 7,
+  "title": "Quo vadis",
+  "author": "Henryk Sienkiewicz",
+  "year": 1896,
+  "genre": "powieść historyczna",
+  "status": "przeczytana",
+  "rating": 3
+ },
+ {
+  "id": 8,
+  "title": "Pan Tadeusz",
+  "author": "Adam Mickiewicz",
+  "year": 1834,
+  "genre": "epopeja",
+  "status": "przeczytana",
+  "rating": 4
+ },
+ {
+  "id": 9,
+  "title": "Bieguni",
+  "author": "Olga Tokarczuk",
+  "year": 2007,
+  "genre": "powieść",
+  "status": "przeczytana",
+  "rating": 4
+ },
+ {
+  "id": 10,
+  "title": "Księgi Jakubowe",
+  "author": "Olga Tokarczuk",
+  "year": 2014,
+  "genre": "powieść historyczna",
+  "status": "do przeczytania",
+  "rating": null
+ },
+ {
+  "id": 11,
+  "title": "Empuzjon",
+  "author": "Olga Tokarczuk",
+  "year": 2022,
+  "genre": "powieść",
+  "status": "do przeczytania",
+  "rating": null
+ },
+ {
+  "id": 12,
+  "title": "Rdza",
+  "author": "Jakub Małecki",
+  "year": 2017,
+  "genre": "powieść",
+  "status": "przeczytana",
+  "rating": 5
+ },
+ {
+  "id": 13,
+  "title": "Chłopki. Opowieść o naszych babkach",
+  "author": "Joanna Kuciel-Frydryszak",
+  "year": 2023,
+  "genre": "reportaż",
+  "status": "w trakcie",
+  "rating": null
+ },
+ {
+  "id": 14,
+  "title": "Kasacja",
+  "author": "Remigiusz Mróz",
+  "year": 2015,
+  "genre": "kryminał",
+  "status": "przeczytana",
+  "rating": 4
+ },
+ {
+  "id": 15,
+  "title": "Zaginięcie",
+  "author": "Remigiusz Mróz",
+  "year": 2016,
+  "genre": "kryminał",
+  "status": "do przeczytania",
+  "rating": null
+ },
+ {
+  "id": 16,
+  "title": "Wiedźmin. Ostatnie życzenie",
+  "author": "Andrzej Sapkowski",
+  "year": 1993,
+  "genre": "fantasy",
+  "status": "przeczytana",
+  "rating": 5
+ },
+ {
+  "id": 17,
+  "title": "Gra o tron",
+  "author": "George R.R. Martin",
+  "year": 1996,
+  "genre": "fantasy",
+  "status": "do przeczytania",
+  "rating": null
+ },
+ {
+  "id": 18,
+  "title": "Harry Potter i Kamień Filozoficzny",
+  "author": "J.K. Rowling",
+  "year": 1997,
+  "genre": "fantasy",
+  "status": "przeczytana",
+  "rating": 4
+ },
+ {
+  "id": 19,
+  "title": "Zwiadowcy. Ruiny Gorlanu",
+  "author": "John Flanagan",
+  "year": 2004,
+  "genre": "fantasy",
+  "status": "do przeczytania",
+  "rating": null
+ },
+ {
+  "id": 20,
+  "title": "Rok 1984",
+  "author": "George Orwell",
+  "year": 1949,
+  "genre": "dystopia",
+  "status": "przeczytana",
+  "rating": 5
+ }
+]

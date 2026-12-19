@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { FileText, HardDrive } from "lucide-react";
+import { FileText, Folder } from "lucide-react";
 import data from "@/data/lesson06-context.json";
 import { Panel } from "@/components/ui/Panel";
 import { StepControls } from "@/components/molecules/StepControls";
@@ -17,6 +17,11 @@ const WHEN_COLOR: Record<string, string> = {
 const STEPS = data.steps;
 const TOTAL = STEPS.reduce((s, x) => s + (x.tokens ?? 0), 0);
 const fmt = (n: number) => n.toLocaleString("pl-PL");
+type TreeItem = { path: string; depth: number; dir?: boolean; tokens?: number; descTokens?: number; desc?: string; full?: string | null };
+const TREE = data.tree as TreeItem[];
+// numer kroku, w którym plik trafia do kontekstu; brak kroku = nigdy
+const idx = (id?: string | null) => (id ? STEPS.findIndex((x) => x.id === id) : Infinity);
+const name = (p: string) => p.replace(/\/$/, "").split("/").pop() + (p.endsWith("/") ? "/" : "");
 
 /**
  * Organizm: jak Claude Code buduje kontekst w repo kursu. Na starcie trafia CLAUDE.md i same opisy skilli;
@@ -79,19 +84,40 @@ export function ContextBuildViz() {
             ))}
           </ol>
           <div>
-            <p className="flex items-center gap-2 text-sm text-fg-muted">
-              <HardDrive className="size-4" /> Na dysku, poza kontekstem
-            </p>
-            <ul className="mt-2 space-y-1.5">
-              {data.notLoaded.map((f) => (
-                <li key={f.file} className="flex items-center gap-2 rounded-lg border border-dashed border-[var(--line)] px-3 py-1.5 text-xs text-fg-subtle">
-                  <FileText className="size-3.5 shrink-0" />
-                  <span className="min-w-0 flex-1 truncate font-mono">{f.file.replace(".claude/skills/", "skills/")}</span>
-                  <span className="font-mono tabular-nums">{fmt(f.tokens)}</span>
-                </li>
-              ))}
+            <p className="font-mono text-xs text-fg-subtle">pliki na dysku: co jest teraz w kontekście</p>
+            <ul className="mt-2 space-y-0.5">
+              {TREE.map((f) => {
+                const state = f.dir ? "dir" : f.full && idx(f.full) <= step ? "full" : f.desc && idx(f.desc) <= step ? "desc" : "disk";
+                const fresh = !f.dir && (idx(f.full) === step || (state === "desc" && idx(f.desc) === step));
+                const Icon = f.dir ? Folder : FileText;
+                return (
+                  <li
+                    key={f.path}
+                    className={cn(
+                      "flex items-center gap-2 rounded-md border px-2 py-1 font-mono text-xs transition-colors",
+                      state === "full" && "border-hit/50 bg-hit/10 text-fg",
+                      state === "desc" && "border-dashed border-hit/50 text-fg-muted",
+                      (state === "disk" || state === "dir") && "border-transparent text-fg-subtle",
+                      fresh && "ring-1 ring-brand-400",
+                    )}
+                    style={{ paddingLeft: `${(f.depth - 1) * 0.9 + 0.5}rem` }}
+                  >
+                    <Icon className="size-3.5 shrink-0" />
+                    <span className="min-w-0 flex-1 truncate">{name(f.path)}</span>
+                    {!f.dir && (
+                      <span className="shrink-0 tabular-nums">
+                        {state === "desc" ? `opis ${fmt(f.descTokens ?? 0)} / ${fmt(f.tokens ?? 0)}` : fmt(f.tokens ?? 0)}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
-            <p className="mt-3 text-xs text-fg-subtle">Skill notebook-format istnieje, ale zadanie dotyczy strony, więc w kontekście jest tylko jego opis.</p>
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[0.7rem] text-fg-subtle">
+              <span className="flex items-center gap-1.5"><i className="size-2.5 rounded-sm border border-hit/50 bg-hit/30" /> cały plik w kontekście</span>
+              <span className="flex items-center gap-1.5"><i className="size-2.5 rounded-sm border border-dashed border-hit/60" /> tylko opis z frontmattera</span>
+              <span className="flex items-center gap-1.5"><i className="size-2.5 rounded-sm border border-[var(--line)]" /> tylko na dysku</span>
+            </div>
           </div>
         </div>
         <p className="mt-4 font-mono text-[0.7rem] text-fg-subtle">

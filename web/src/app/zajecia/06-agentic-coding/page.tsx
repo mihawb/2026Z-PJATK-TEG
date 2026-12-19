@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BookOpenText, ExternalLink, GraduationCap, Mail, SquarePen } from "lucide-react";
 import { SiteNav } from "@/components/site/SiteNav";
 import { Slide } from "@/components/site/Slide";
+import { ChristmasFinale } from "@/components/lesson/ChristmasFinale";
 import { HeroTitle } from "@/components/lesson/HeroTitle";
 import { SectionHeading } from "@/components/molecules/SectionHeading";
 import { CodeBlock } from "@/components/molecules/CodeBlock";
@@ -660,6 +661,11 @@ export default function Lesson06() {
               <span className="text-sm text-fg-muted">zip z czterema elementami, bez kluczy API, przed zajęciami 7</span>
             </Panel>
           </Reveal>
+        </Slide>
+
+        {/* ---------- Niespodzianka świąteczna ---------- */}
+        <Slide id="swieta" className="overflow-hidden">
+          <ChristmasFinale />
         </Slide>
       </main>
     </>

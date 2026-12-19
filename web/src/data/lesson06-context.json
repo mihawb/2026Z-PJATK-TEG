@@ -61,7 +61,7 @@
  "notLoaded": [
   {
    "file": ".claude/skills/web-ui/references/components.md",
-   "tokens": 3234
+   "tokens": 3055
   },
   {
    "file": ".claude/skills/web-ui/references/presentation.md",
@@ -74,6 +74,86 @@
   {
    "file": ".claude/skills/notebook-format/SKILL.md",
    "tokens": 1080
+  }
+ ],
+ "tree": [
+  {
+   "path": ".claude/CLAUDE.md",
+   "depth": 1,
+   "tokens": 733,
+   "full": "claude-md"
+  },
+  {
+   "path": ".claude/DESIGN.md",
+   "depth": 1,
+   "tokens": 2611,
+   "full": "design"
+  },
+  {
+   "path": ".claude/skills/",
+   "depth": 1,
+   "dir": true
+  },
+  {
+   "path": ".claude/skills/notebook-format/",
+   "depth": 2,
+   "dir": true
+  },
+  {
+   "path": ".claude/skills/notebook-format/SKILL.md",
+   "depth": 3,
+   "tokens": 1080,
+   "descTokens": 70,
+   "desc": "skill-desc",
+   "full": null
+  },
+  {
+   "path": ".claude/skills/web-ui/",
+   "depth": 2,
+   "dir": true
+  },
+  {
+   "path": ".claude/skills/web-ui/SKILL.md",
+   "depth": 3,
+   "tokens": 780,
+   "descTokens": 73,
+   "desc": "skill-desc",
+   "full": "skill"
+  },
+  {
+   "path": ".claude/skills/web-ui/references/",
+   "depth": 3,
+   "dir": true
+  },
+  {
+   "path": ".claude/skills/web-ui/references/components.md",
+   "depth": 4,
+   "tokens": 3055,
+   "full": null
+  },
+  {
+   "path": ".claude/skills/web-ui/references/motion.md",
+   "depth": 4,
+   "tokens": 744,
+   "full": "refs"
+  },
+  {
+   "path": ".claude/skills/web-ui/references/presentation.md",
+   "depth": 4,
+   "tokens": 428,
+   "full": null
+  },
+  {
+   "path": ".claude/skills/web-ui/references/responsive-and-pitfalls.md",
+   "depth": 4,
+   "tokens": 1799,
+   "full": null
+  },
+  {
+   "path": ".claude/skills/web-ui/references/viz-recipe.md",
+   "depth": 4,
+   "tokens": 972,
+   "full": "refs"
   }
  ]
 }

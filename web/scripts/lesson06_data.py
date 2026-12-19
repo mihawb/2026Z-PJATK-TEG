@@ -64,7 +64,24 @@ def context():
     ]
     not_loaded = [{"file": rel(r), "tokens": tokens(r.read_text())} for r in refs if r.stem not in ("viz-recipe", "motion")]
     not_loaded += [{"file": rel(s), "tokens": tokens(s.read_text())} for s in skills if s.parent.name != "web-ui"]
-    data = {"tokenizer": "o200k_base", "steps": steps, "notLoaded": not_loaded}
+    # drzewo .claude/: kiedy plik trafia do kontekstu (desc = sam frontmatter, full = cały plik, None = zostaje na dysku)
+    desc_tokens = {d["name"]: d["tokens"] for d in descs}
+    tree = [
+        {"path": rel(claude_md), "depth": 1, "tokens": tokens(claude_md.read_text()), "full": "claude-md"},
+        {"path": rel(design), "depth": 1, "tokens": tokens(design.read_text()), "full": "design"},
+        {"path": ".claude/skills/", "depth": 1, "dir": True},
+    ]
+    for s in skills:
+        name = s.parent.name
+        tree.append({"path": f".claude/skills/{name}/", "depth": 2, "dir": True})
+        tree.append({"path": rel(s), "depth": 3, "tokens": tokens(s.read_text()), "descTokens": desc_tokens[name],
+                     "desc": "skill-desc", "full": "skill" if name == "web-ui" else None})
+        if (s.parent / "references").is_dir():
+            tree.append({"path": f".claude/skills/{name}/references/", "depth": 3, "dir": True})
+            for r in sorted((s.parent / "references").glob("*.md")):
+                loaded = name == "web-ui" and r.stem in ("viz-recipe", "motion")
+                tree.append({"path": rel(r), "depth": 4, "tokens": tokens(r.read_text()), "full": "refs" if loaded else None})
+    data = {"tokenizer": "o200k_base", "steps": steps, "notLoaded": not_loaded, "tree": tree}
     (OUT / "lesson06-context.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
     print("✓ lesson06-context.json", sum(s["tokens"] or 0 for s in steps), "tokenów w plikach")
 
